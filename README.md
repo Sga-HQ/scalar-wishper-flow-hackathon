@@ -17,6 +17,10 @@ check on a fresh Linux runner: builds the image, starts Compose, verifies the
 main screen and UI/audio assets, and checks missing-key responses for voice and
 text. It uses no repository secrets and makes no AI requests.
 See the [workflow runs](https://github.com/Sga-HQ/scalar-wishper-flow-hackathon/actions/workflows/docker-startup.yml).
+The [first verification run](https://github.com/Sga-HQ/scalar-wishper-flow-hackathon/actions/runs/46168967076)
+passed on 28 November 2026: clean checkout, Docker image build, Compose startup,
+main screen/assets and missing-key responses. Docker is not installed on the
+development laptop; this result was verified on a GitHub-hosted Linux runner.
 Public hosting is optional under the supplied hackathon rules; this check does
 not deploy a live website. The app currently allows localhost only.
 
@@ -47,8 +51,8 @@ Run `.\.venv\Scripts\python.exe run_agent.py voice --port 4180` and open
 
 `docker compose up --build` serves the same connected app on port 3000. The main
 screen starts without `.env` or keys; AI actions explain which key is missing.
-Compose 2.24+ loads `.env` only when present. Never commit real keys. Docker CLI
-was unavailable here, so an actual image build still needs verification.
+Compose 2.24+ loads `.env` only when present. Never commit real keys. The actual
+image build and keyless startup passed the GitHub Docker check linked above.
 
 Microphone permission is requested only after selecting a live voice language.
 Use localhost or HTTPS. The current server accepts localhost only, allows one
