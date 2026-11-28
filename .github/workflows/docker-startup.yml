@@ -1,0 +1,38 @@
+name: Docker startup without API keys
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  keyless-startup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify clean checkout and Compose configuration
+        run: |
+          test ! -f .env
+          test -f .env.example
+          docker compose config --quiet
+      - name: Build and start the submitted app
+        run: docker compose up --build --detach
+      - name: Verify main screen, assets and keyless behavior
+        run: |
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://localhost:3000/ > /tmp/civic-main.html; then break; fi
+            sleep 2
+          done
+          grep -q 'language-welcome' /tmp/civic-main.html
+          docker compose exec -T app python - < scripts/verify_docker.py
+      - name: Show container logs
+        if: always()
+        run: docker compose logs --no-color
+      - name: Stop containers
+        if: always()
+        run: docker compose down

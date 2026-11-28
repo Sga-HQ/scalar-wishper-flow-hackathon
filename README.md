@@ -1,5 +1,25 @@
 # Nagar Sahayak — civic intake agent
 
+## Hackathon Docker startup check
+
+From a fresh checkout, with Docker Desktop or Docker Engine running:
+
+```sh
+docker compose up --build
+```
+
+Open http://localhost:3000. The main screen and sample preview must work without
+creating `.env`. Live AI features should display a missing-key message. Stop the
+app with Ctrl+C, then run `docker compose down`.
+
+The GitHub Actions workflow **Docker startup without API keys** performs this
+check on a fresh Linux runner: builds the image, starts Compose, verifies the
+main screen and UI/audio assets, and checks missing-key responses for voice and
+text. It uses no repository secrets and makes no AI requests.
+See the [workflow runs](https://github.com/Sga-HQ/scalar-wishper-flow-hackathon/actions/workflows/docker-startup.yml).
+Public hosting is optional under the supplied hackathon rules; this check does
+not deploy a live website. The app currently allows localhost only.
+
 ## Connected website
 
 Run `.\.venv\Scripts\python.exe run_agent.py voice --port 4180` and open
