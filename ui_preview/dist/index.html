@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f7">
+  <meta name="description" content="A calm, speech-first civic assistant. Interactive design preview.">
+  <title>Nagar Sahayak — a little help, just by speaking</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="m9 5 10 7-10 7Z"/></symbol>
+    <symbol id="icon-edit" viewBox="0 0 24 24"><path d="m15 5 4 4M4 20l4-1 12-12a2.8 2.8 0 0 0-4-4L4 15Z"/></symbol>
+    <symbol id="icon-keyboard" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M7 16h10"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="icon-restart" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="icon-house" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7"/></symbol>
+  </svg>
+
+  <div class="app" id="app" data-stage="opening" data-voice="idle">
+    <section class="opening" aria-label="Start the preview">
+      <button class="opening-mic" id="start" aria-label="Start the voice interface preview">
+        <span class="opening-halo" aria-hidden="true"></span>
+        <svg class="icon" aria-hidden="true"><use href="#icon-mic"/></svg>
+      </button>
+    </section>
+
+    <section class="welcome" aria-label="Welcome" aria-hidden="true">
+      <svg class="namaste" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+        <g class="palm palm-left">
+          <path fill="#f0e8ee" d="M80 25c0-7-7-9-11-3L54 48c-4 7-6 14-7 23l-2 22c-1 7-4 12-9 17l-12 12 23 20 17-20c11-10 16-21 16-36Z"/>
+          <path d="M70 24 58 58l-3 23M78 32 67 63l-2 21M79 64l-6 25c-2 8-6 14-12 19M26 120l23 20"/>
+        </g>
+        <g class="palm palm-right">
+          <path fill="#f0e8ee" d="M80 25c0-7 7-9 11-3l15 26c4 7 6 14 7 23l2 22c1 7 4 12 9 17l12 12-23 20-17-20C85 112 80 101 80 86Z"/>
+          <path d="m90 24 12 34 3 23M82 32l11 31 2 21M81 64l6 25c2 8 6 14 12 19m35 12-23 20"/>
+        </g>
+        <path class="welcome-ray" d="m23 66-9-5m13 24-13 1m123-20 9-5m-13 24 13 1"/>
+      </svg>
+      <p id="namaste-word">Namaste</p>
+    </section>
+
+    <section class="language-welcome" id="language-welcome" aria-labelledby="language-heading" aria-hidden="true" inert>
+      <div class="language-sheet">
+        <span class="language-mark" aria-hidden="true">अ · A · అ</span>
+        <p class="eyebrow">LET’S MAKE THIS COMFORTABLE</p>
+        <h1 id="language-heading" tabindex="-1">Your language. Your words.</h1>
+        <p class="language-intro">Choose the language you’re comfortable speaking.</p>
+        <div class="connection-modes" role="group" aria-label="Conversation mode"><button type="button" id="mode-voice" aria-pressed="true">Use microphone</button><button type="button" id="mode-text" aria-pressed="false">Type instead</button></div>
+        <p class="connection-status" id="connection-status" role="status">Checking the voice connection…</p>
+        <div class="language-choices" aria-label="Choose your language">
+          <button type="button" data-language="en"><span lang="en">English</span><small>English</small></button>
+          <button type="button" data-language="hi"><span lang="hi">हिन्दी</span><small>Hindi</small></button>
+          <button type="button" data-language="te"><span lang="te">తెలుగు</span><small>Telugu</small></button>
+        </div>
+        <label class="screen-choice"><span data-ui="screen">Screen language</span><select id="start-screen-language" aria-label="Starting screen language"><option value="match" data-ui="match">Match my spoken choice</option><option value="en">English</option><option value="hi">हिन्दी</option><option value="te">తెలుగు</option></select></label>
+        <div class="language-or"><span>or</span></div>
+        <button type="button" class="speak-language" id="auto-language" aria-expanded="false" aria-controls="language-demo-note"><svg class="icon" aria-hidden="true"><use href="#icon-mic"/></svg><span>Speak in your language<small>Automatically recognise my language</small></span></button>
+        <div id="language-demo-note" class="language-demo-note" role="status" hidden>Automatic detection needs the voice connection. For this design preview, choose a language above to try its sample conversation.</div>
+        <p class="language-footnote">You can change your language anytime.</p>
+        <p class="connection-privacy">Voice audio and words go to Google. Typed conversations may use the configured Google, Groq or xAI provider. Drafts are kept for this session only. Nothing is filed with a municipality.</p>
+        <button type="button" class="text-button" id="sample-mode" aria-pressed="false">Explore sample preview</button>
+        <div class="theme-options" aria-label="Appearance"><button type="button" data-theme-choice="porcelain" aria-pressed="true"><i></i><span data-ui="porcelain">Porcelain &amp; plum</span></button><button type="button" data-theme-choice="dusk" aria-pressed="false"><i></i><span data-ui="dusk">Graphite dusk</span></button></div>
+      </div>
+    </section>
+
+    <div class="experience" id="experience" inert>
+      <header class="topbar">
+        <a class="wordmark" href="/" aria-label="Nagar Sahayak home"><span class="brand-icon"><svg class="icon" aria-hidden="true"><use href="#icon-house"/></svg></span>Nagar Sahayak</a>
+        <div class="header-actions">
+          <span class="preview-tag" data-i18n="preview">Design preview</span>
+          <label class="language-control"><span class="sr-only" data-i18n="language">Language</span><select id="language" aria-label="Interface language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="te">తెలుగు</option></select><svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg></label>
+          <button class="preferences-button" id="preferences-open" type="button" aria-label="Language and appearance"><span class="preferences-glyph" aria-hidden="true">अa</span><span class="preferences-label" data-ui="preferences">Language &amp; appearance</span></button>
+          <button class="icon-button" id="restart" aria-label="Restart preview" title="Restart preview"><svg class="icon" aria-hidden="true"><use href="#icon-restart"/></svg></button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <div class="conversation-layout">
+          <section class="conversation" aria-labelledby="question">
+            <div class="question-area">
+              <p class="eyebrow" id="eyebrow" data-i18n="eyebrow">A LITTLE HELP, JUST BY SPEAKING</p>
+              <h1 id="question">What would you like help with?</h1>
+              <p class="question-hint" id="question-hint">Take your time. Tell me in your own words.</p><p class="agent-caption" data-ui="assistant">NAGAR SAHAYAK</p><p class="agent-words" id="agent-words" dir="auto" aria-live="polite" hidden></p><p class="connection-alert" id="connection-alert" role="status" hidden></p>
+              <p class="receipt" id="receipt" hidden><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg><span>DEMO-PREVIEW</span></p>
+            </div>
+
+            <div class="voice-area">
+              <div class="mic-orbit">
+                <span class="orbit-ring ring-one" aria-hidden="true"></span><span class="orbit-ring ring-two" aria-hidden="true"></span>
+                <button class="conversation-mic" id="mic" aria-label="Pause sample conversation"><svg class="icon" aria-hidden="true"><use href="#icon-mic"/></svg></button>
+              </div>
+              <div class="voice-feedback"><div class="waveform" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p id="voice-label">Listening…</p><p class="interrupt-hint" data-i18n="interrupt">You can interrupt me anytime.</p></div>
+            </div>
+
+            <div class="transcript-reveal">
+              <section class="transcript" aria-label="Live transcript preview">
+                <div class="section-heading"><span data-i18n="yourWords">YOUR WORDS</span><span class="transcript-state" id="transcript-state" data-i18n="live">Live transcript</span></div>
+                <div class="transcript-list" id="transcripts" role="log" aria-live="off"></div>
+              </section>
+            </div>
+
+            <form class="type-form" id="type-form" hidden>
+              <label for="typed-reply" data-i18n="typeLabel">Your reply</label>
+              <textarea id="typed-reply" rows="2" maxlength="1200" placeholder="Type your reply here…" dir="auto"></textarea>
+              <div><button type="button" class="text-button" id="cancel-type" data-i18n="cancel">Cancel</button><button type="submit" class="solid-button" data-i18n="addReply">Add reply</button></div>
+            </form>
+
+            <div class="conversation-controls"><button class="text-button" id="type-toggle"><svg class="icon" aria-hidden="true"><use href="#icon-keyboard"/></svg><span data-i18n="typeInstead">Type instead</span></button><span class="control-divider" aria-hidden="true"></span><button class="text-button" id="end"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg><span data-i18n="end">End</span></button></div>
+          </section>
+
+          <aside class="details-reveal" aria-label="Captured complaint details">
+            <section class="details-card">
+              <header class="details-header"><div><p class="eyebrow" data-i18n="takingShape">TAKING SHAPE</p><h2 data-i18n="yourComplaint">Your complaint</h2></div><span class="draft-badge" id="draft-badge" data-i18n="draft">Draft</span></header>
+              <div class="captured-fields" id="fields"></div>
+              <div class="details-footer"><div class="capture-count"><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg><span id="capture-count">0 details captured</span></div><p data-i18n="checkBefore">You’ll check everything before confirming.</p><p id="routing-note" class="routing-note" hidden></p><button class="solid-button review-button" id="review" hidden data-i18n="review">Review draft</button></div>
+            </section>
+          </aside>
+        </div>
+      </main>
+
+      <footer class="preview-footer"><div class="simulation-note"><span class="sample-dot" aria-hidden="true"></span><span data-i18n="simulation">Sample conversation · no microphone or AI connected</span></div><div class="preview-controls"><button class="text-button compact" id="pause"><svg class="icon" aria-hidden="true"><use href="#icon-pause"/></svg><span id="pause-text">Pause preview</span></button><button class="text-button compact" id="next" data-i18n="next">Next sample reply</button></div></footer>
+    </div>
+  </div>
+
+  <dialog id="review-dialog" aria-labelledby="review-heading"><div class="dialog-heading"><div><p class="eyebrow" data-i18n="oneLastLook">ONE LAST LOOK</p><h2 id="review-heading" data-i18n="reviewTitle">Does everything look right?</h2></div><button class="icon-button" id="close-review" aria-label="Close review"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button></div><div id="review-fields"></div><p id="review-routing" class="review-notice" hidden></p><p class="review-notice" data-i18n="notOfficial">This is a design preview. Nothing is sent to a municipality.</p><div class="dialog-actions"><button class="outline-button" id="change-details" data-i18n="changeDetails">Change details</button><button class="solid-button" id="confirm" data-i18n="confirm">Confirm draft</button></div></dialog>
+  <dialog id="preferences-dialog" aria-labelledby="preferences-heading"><div class="dialog-heading"><div><p class="eyebrow" data-ui="comfort">LET’S MAKE THIS COMFORTABLE</p><h2 id="preferences-heading" data-ui="preferences">Language &amp; appearance</h2></div><button class="icon-button" id="preferences-close" type="button" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button></div><p class="preferences-hint" data-ui="preferencesHint">Speaking and reading can use different languages.</p><form id="preferences-form"><label class="preference-field"><span data-ui="speech">Spoken language</span><select id="spoken-language" aria-label="Spoken language"><option value="auto" data-ui="auto">Detect from speech</option><option value="en">English</option><option value="hi">हिन्दी</option><option value="te">తెలుగు</option></select></label><label class="preference-field"><span data-ui="screen">Screen language</span><select id="screen-language" aria-label="Screen language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="te">తెలుగు</option></select></label><fieldset class="theme-fieldset"><legend data-ui="theme">Appearance</legend><div class="theme-options"><button type="button" data-theme-choice="porcelain" aria-pressed="true"><i></i><span data-ui="porcelain">Porcelain &amp; plum</span></button><button type="button" data-theme-choice="dusk" aria-pressed="false"><i></i><span data-ui="dusk">Graphite dusk</span></button></div></fieldset><button class="solid-button" type="submit" data-ui="apply">Apply preferences</button></form></dialog>
+  <p class="sr-only" id="announcer" aria-live="polite"></p>
+  <script type="module" src="/live.js"></script>
+</body>
+</html>

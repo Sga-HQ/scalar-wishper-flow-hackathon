@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "screen": "en",
+      "spoken": "hi",
+      "display_language": "en",
+      "display_text": "I have noted your name as Ravi and the issue as a streetlight not working. Is this correct?",
+      "translated_fields": 2,
+      "fields": 2
+    },
+    {
+      "screen": "hi",
+      "spoken": "hi",
+      "display_language": "hi",
+      "display_text": "मैंने स्क्रीन की भाषा हिंदी में बदल दी है। क्या मैंने आपका नाम रवि और बंद स्ट्रीट लाइट की समस्या सही दर्ज की है?",
+      "translated_fields": 2,
+      "fields": 2
+    }
+  ],
+  "audio_chunks": 32,
+  "spoken_excerpt": "मैंने आपका नाम रवि और बंद स्ट्रीट लाइट की समस्या दर्ज कर ली है। क्या मैंने सही समझा है?मैंने आपका नाम रवि और बंद स्ट्रीट लाइट की समस्या दर्ज कर ली है। क्या मैंने सही समझा है?मैंने स्क्रीन की भाषा हिंदी में बदल दी है। क्या मैंने आपका नाम रवि और बंद स्ट्रीट लाइट की समस्या सही दर्ज की है?मैंने स्क्रीन की भाषा हिंदी में बदल दी है। क्या मैंने आपका नाम रवि और बंद स्ट्रीट लाइट की समस्या सही दर्ज की है?",
+  "note": "Synthetic typed Hindi input into native voice; physical microphone untested."
+}

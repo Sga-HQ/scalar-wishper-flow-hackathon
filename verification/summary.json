@@ -1,0 +1,41 @@
+{
+  "primary_provider": "Gemini Live",
+  "model": "gemini-3.8-live",
+  "cases": [
+    {
+      "case": "audio_input_and_interruption",
+      "passed": true
+    },
+    {
+      "case": "complete_and_confirm",
+      "passed": true
+    },
+    {
+      "case": "correction",
+      "passed": true
+    },
+    {
+      "case": "hindi",
+      "passed": true
+    },
+    {
+      "case": "invalid_answers",
+      "passed": true
+    },
+    {
+      "case": "language_switch",
+      "passed": true
+    },
+    {
+      "case": "missing_required",
+      "passed": true
+    }
+  ],
+  "groq_full_conversation_verified": false,
+  "limitations": [
+    "Synthesized audio, not human microphone testing",
+    "Workflow language tests use typed input with spoken output",
+    "Groq full workflow remains quota limited",
+    "Not all languages or all templates tested"
+  ]
+}

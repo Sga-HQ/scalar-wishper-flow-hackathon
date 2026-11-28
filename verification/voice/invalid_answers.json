@@ -1,0 +1,24 @@
+{
+  "case": "invalid_answers",
+  "passed": true,
+  "audio_bytes": 249600,
+  "tool_calls": [
+    "list_services",
+    "get_requirements",
+    "update_intake",
+    "update_display"
+  ],
+  "profile": "garbage_dump",
+  "recorded_fields": [
+    "description",
+    "locality",
+    "city",
+    "state",
+    "dump_setting"
+  ],
+  "turns": 1,
+  "tool_errors": [
+    "missing_user_evidence"
+  ],
+  "last_spoken_excerpt": "I have noted the garbage dump issue in Madhapur, Hyderabad. What name should appear on this draft?I have noted the garbage dump issue in Madhapur, Hyderabad. What name should appear on this draft?"
+}

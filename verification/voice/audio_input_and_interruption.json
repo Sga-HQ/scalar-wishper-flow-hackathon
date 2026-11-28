@@ -1,0 +1,16 @@
+{
+  "case": "audio_input_and_interruption",
+  "passed": true,
+  "input_transcribed_turns": 2,
+  "interruption_events": 1,
+  "output_audio_bytes": 152160,
+  "corrected_name": "Anu",
+  "tool_calls": [
+    "list_services",
+    "set_language_preferences",
+    "update_intake",
+    "update_display",
+    "update_intake"
+  ],
+  "scope": "synthesized audio; not a human microphone/acoustic-quality test"
+}

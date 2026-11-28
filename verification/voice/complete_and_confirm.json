@@ -1,0 +1,24 @@
+{
+  "case": "complete_and_confirm",
+  "passed": true,
+  "audio_bytes": 1217282,
+  "tool_calls": [
+    "list_services",
+    "get_requirements",
+    "update_intake",
+    "finalize_prototype"
+  ],
+  "profile": "streetlight",
+  "recorded_fields": [
+    "name",
+    "state",
+    "city",
+    "locality",
+    "issue_location",
+    "description",
+    "fault_type"
+  ],
+  "turns": 2,
+  "tool_errors": [],
+  "last_spoken_excerpt": "ototype draft, not sent to the municipality. Do you confirm these details?Thank you. Your prototype draft has been confirmed. Your reference number for this session is DEMO BB9B4B53BF. Please note this is not filed with the municipality.Thank you. Your prototype draft has been confirmed. Your reference number for this session is DEMO BB9B4B53BF. Please note this is not filed with the municipality."
+}

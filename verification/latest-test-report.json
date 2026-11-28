@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-28",
+  "offline_tests": {
+    "passed": 84,
+    "failed": 0
+  },
+  "node_audio_tests": {
+    "passed": 2,
+    "failed": 0
+  },
+  "live_checks": {
+    "hindi_scope_language_city_pin_demo": true,
+    "synthesized_audio_interruption_correction": true,
+    "invalid_answers_rejected": true,
+    "english_review_correction_demo_after_clarification": true
+  },
+  "browser": {
+    "main_screen_loaded": true,
+    "observed_console_errors": 0
+  },
+  "observations": [
+    "An initial English run captured only six required fields and correctly refused submission. A subsequent clarified run captured all seven, applied the correction and produced a demo receipt. Live field capture is not perfectly consistent."
+  ],
+  "not_verified": [
+    "Physical microphone, real accents and background noise",
+    "Docker execution: Docker is unavailable locally",
+    "Every service template through the live model",
+    "Production load and long-run availability"
+  ],
+  "evidence": [
+    "civic-fixes.json",
+    "integration.json",
+    "voice/audio_input_and_interruption.json",
+    "voice/invalid_answers.json"
+  ]
+}

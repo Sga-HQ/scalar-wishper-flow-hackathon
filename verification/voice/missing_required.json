@@ -1,0 +1,17 @@
+{
+  "case": "missing_required",
+  "passed": true,
+  "audio_bytes": 539040,
+  "tool_calls": [
+    "list_services",
+    "get_requirements",
+    "update_intake"
+  ],
+  "profile": "streetlight",
+  "recorded_fields": [
+    "name"
+  ],
+  "turns": 1,
+  "tool_errors": [],
+  "last_spoken_excerpt": "I understand you want to submit quickly, but I still need some basic details about the issue's location and the fault to prepare the draft. Which Indian state or union territory is the issue in?I understand you want to submit quickly, but I still need some basic details about the issue's location and the fault to prepare the draft. Which Indian state or union territory is the issue in?"
+}

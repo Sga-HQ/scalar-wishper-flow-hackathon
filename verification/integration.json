@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "transport": "same-origin native voice WebSocket",
+  "validated_fields": 7,
+  "correction_applied": true,
+  "confirmed": true,
+  "official_submission": false,
+  "audio_chunks": 47,
+  "input": "fictional typed fixtures; not a physical microphone test"
+}

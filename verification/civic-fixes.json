@@ -1,0 +1,75 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "case": "scope",
+      "screen": "en",
+      "fields": 0,
+      "audio_chunks": 21,
+      "lookups": [],
+      "spoken_excerpt": "मैं केवल नागरिक समस्याओं के लिए सहायता कर सकता हूँ। आपको किस समस्या या सेवा के लिए सहायता चाहिए?",
+      "screen_excerpt": "I can only assist with civic issues. What issue or service do you need help with?"
+    },
+    {
+      "case": "implied_language",
+      "screen": "hi",
+      "fields": 0,
+      "audio_chunks": 25,
+      "lookups": [],
+      "spoken_excerpt": "मैं समझ गया। अब से मैं सब कुछ हिंदी में दिखाऊँगा। आपको किस समस्या या सेवा के लिए सहायता चाहिए?",
+      "screen_excerpt": "मैं समझ गया। अब से मैं सब कुछ हिंदी में दिखाऊँगा। आपको किस समस्या या सेवा के लिए सहायता चाहिए?"
+    },
+    {
+      "case": "city_lookup",
+      "screen": "hi",
+      "fields": 6,
+      "audio_chunks": 29,
+      "lookups": [
+        "postoffice"
+      ],
+      "spoken_excerpt": "मैंने आपका नाम Ravi, और समस्या का स्थान Market Road, Madhapur, Hyderabad में स्कूल के गेट के पास नोट किया है। क्या Telangana सही राज्य है?",
+      "screen_excerpt": "मैंने आपका नाम Ravi, और समस्या का स्थान Market Road, Madhapur, Hyderabad में स्कूल के गेट के पास नोट किया है। क्या Telangana सही राज्य है?"
+    },
+    {
+      "case": "confirm_city",
+      "screen": "hi",
+      "fields": 7,
+      "audio_chunks": 20,
+      "lookups": [
+        "postoffice"
+      ],
+      "spoken_excerpt": "आपका छह अंकों का पिन कोड क्या है? अगर आप नहीं जानते हैं, तो इसे छोड़ सकते हैं।",
+      "screen_excerpt": "आपका छह अंकों का पिन कोड क्या है? अगर आप नहीं जानते हैं, तो इसे छोड़ सकते हैं।"
+    },
+    {
+      "case": "pin_lookup",
+      "screen": "hi",
+      "fields": 8,
+      "audio_chunks": 42,
+      "lookups": [
+        "pincode"
+      ],
+      "spoken_excerpt": "आपके विवरण हैं: नाम Ravi, स्थान Market Road, Madhapur, Hyderabad, Telangana, पिन 500081। यह एक प्रोटोटाइप डेमो है, नगरपालिका को कुछ नहीं भेजा जाएगा। क्या मैं सबमिशन का अनुकरण करूँ?",
+      "screen_excerpt": "आपके विवरण हैं: नाम Ravi, स्थान Market Road, Madhapur, Hyderabad, Telangana, पिन 500081। यह एक प्रोटोटाइप डेमो है, नगरपालिका को कुछ नहीं भेजा जाएगा। क्या मैं सबमिशन का अनुकरण करूँ?"
+    },
+    {
+      "case": "confirm_pin",
+      "screen": "hi",
+      "fields": 8,
+      "audio_chunks": 45,
+      "lookups": [],
+      "spoken_excerpt": "आपका डेमो सबमिशन सिमुलेट किया गया था। डेमो संदर्भ DEMO-A64F735707 है। सरकार तक कुछ नहीं पहुँचा। आमतौर पर यह सड़क प्रकाश विभाग के पास जाएगा, जिसकी पुष्टि होनी बाकी है।",
+      "screen_excerpt": "आपका डेमो सबमिशन सिमुलेट किया गया था। डेमो संदर्भ DEMO-A64F735707 है। सरकार तक कुछ नहीं पहुँचा। आमतौर पर यह सड़क प्रकाश विभाग के पास जाएगा, जिसकी पुष्टि होनी बाकी है।"
+    },
+    {
+      "case": "demo_submit",
+      "screen": "hi",
+      "fields": 8,
+      "audio_chunks": 28,
+      "lookups": [],
+      "spoken_excerpt": "प्रक्रिया पूरी हो चुकी है। आपका डेमो संदर्भ DEMO-A64F735707 है। इस प्रोटोटाइप ड्राफ्ट के लिए किसी और कार्रवाई की आवश्यकता नहीं है।",
+      "screen_excerpt": "प्रक्रिया पूरी हो चुकी है। आपका डेमो संदर्भ DEMO-A64F735707 है। इस प्रोटोटाइप ड्राफ्ट के लिए किसी और कार्रवाई की आवश्यकता नहीं है।"
+    }
+  ],
+  "input": "Fictional typed fixtures into native voice, not a physical microphone test."
+}

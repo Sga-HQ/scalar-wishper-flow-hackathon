@@ -1,0 +1,15 @@
+.venv/
+.env
+**/.env
+!.env.example
+__pycache__/
+*.py[cod]
+.adk/
+.pytest_cache/
+*.log
+.env.*
+!.env.example
+node_modules/
+*.pdf
+.DS_Store
+Thumbs.db

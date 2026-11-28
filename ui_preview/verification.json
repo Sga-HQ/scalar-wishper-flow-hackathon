@@ -1,0 +1,21 @@
+{
+  "scope": "Visual prototype only; no model integration",
+  "checked": [
+    "Opening microphone-only screen",
+    "Welcome-to-conversation transition",
+    "Simulated transcript and progressively captured fields",
+    "Pause and resume control",
+    "Typed replies",
+    "Editing a captured name",
+    "Review modal and preview confirmation",
+    "Hindi localization retaining original transcripts and data",
+    "Desktop layout at 1280x900",
+    "Mobile layout at 390x844 without horizontal overflow",
+    "Static routes return 200; /.env returns 404"
+  ],
+  "limits": [
+    "Docker build not run: Docker CLI unavailable",
+    "Animation performance not profiled",
+    "No microphone or model connected in this preview"
+  ]
+}

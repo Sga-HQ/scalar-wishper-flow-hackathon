@@ -1,0 +1,24 @@
+{
+  "case": "correction",
+  "passed": true,
+  "audio_bytes": 1769762,
+  "tool_calls": [
+    "list_services",
+    "get_requirements",
+    "update_intake",
+    "update_intake"
+  ],
+  "profile": "streetlight",
+  "recorded_fields": [
+    "name",
+    "state",
+    "city",
+    "locality",
+    "issue_location",
+    "description",
+    "fault_type"
+  ],
+  "turns": 2,
+  "tool_errors": [],
+  "last_spoken_excerpt": " Madhapur, Hyderabad, Telangana. Problem: The light is off. This is a prototype draft, not sent to the municipality. Please confirm if this is correct.I've updated the report. The details are now: Name: Anu. Location: Lake Road near the post office, Madhapur, Hyderabad, Telangana. Problem: The light is off. This is a prototype draft, not sent to the municipality. Please confirm if this is correct."
+}

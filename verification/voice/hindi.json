@@ -1,0 +1,23 @@
+{
+  "case": "hindi",
+  "passed": true,
+  "audio_bytes": 637442,
+  "tool_calls": [
+    "list_services",
+    "get_requirements",
+    "update_intake"
+  ],
+  "profile": "streetlight",
+  "recorded_fields": [
+    "name",
+    "state",
+    "city",
+    "locality",
+    "issue_location",
+    "description",
+    "fault_type"
+  ],
+  "turns": 1,
+  "tool_errors": [],
+  "last_spoken_excerpt": "की जानकारी दर्ज कर ली है। स्ट्रीट लाइट की समस्या माधापुर में स्कूल के गेट के पास मार्केट रोड पर है। यह एक प्रोटोटाइप ड्राफ्ट है, जो नगरपालिका को नहीं भेजा गया है। क्या आप इसकी पुष्टि करते हैं?रवि जी, मैंने आपकी जानकारी दर्ज कर ली है। स्ट्रीट लाइट की समस्या माधापुर में स्कूल के गेट के पास मार्केट रोड पर है। यह एक प्रोटोटाइप ड्राफ्ट है, जो नगरपालिका को नहीं भेजा गया है। क्या आप इसकी पुष्टि करते हैं?"
+}

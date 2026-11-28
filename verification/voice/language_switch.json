@@ -1,0 +1,27 @@
+{
+  "case": "language_switch",
+  "passed": true,
+  "audio_bytes": 1058400,
+  "tool_calls": [
+    "list_services",
+    "get_requirements",
+    "update_intake",
+    "update_intake",
+    "update_intake"
+  ],
+  "profile": "streetlight",
+  "recorded_fields": [
+    "name",
+    "city",
+    "locality",
+    "issue_location",
+    "description",
+    "fault_type",
+    "state"
+  ],
+  "turns": 2,
+  "tool_errors": [
+    "missing_user_evidence"
+  ],
+  "last_spoken_excerpt": "ट के पास मार्केट रोड, और समस्या यह है कि स्ट्रीट लाइट बंद है। यह एक प्रोटोटाइप ड्राफ्ट है, नगर पालिका को नहीं भेजा गया है। क्या आप इसकी पुष्टि करते हैं?रवि, आपके विवरण इस प्रकार हैं: राज्य तेलंगाना है, शहर हैदराबाद, इलाका माधापुर, स्थान स्कूल के गेट के पास मार्केट रोड, और समस्या यह है कि स्ट्रीट लाइट बंद है। यह एक प्रोटोटाइप ड्राफ्ट है, नगर पालिका को नहीं भेजा गया है। क्या आप इसकी पुष्टि करते हैं?"
+}

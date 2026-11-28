@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Civic voice test</title><link rel="stylesheet" href="/static/style.css"></head>
+<body><main><p class="eyebrow">Nagar Sahayak · development test</p>
+<h1>Speak naturally.<br>You can interrupt.</h1>
+<p>Start the microphone, then say hello in your preferred language. It stays on while the assistant speaks. Headphones can help avoid speaker echo.</p>
+<p id="status" role="status" aria-live="polite">Checking configuration…</p>
+<div><button id="start" disabled>Start conversation</button><button id="stop" disabled>End conversation</button></div>
+<section aria-label="Conversation transcripts"><h2>You</h2><p id="user">Your speech will appear here.</p><h2>Assistant</h2><p id="agent">The assistant’s speech will appear here.</p></section>
+<p class="note">Prototype only. No official submission. This test session is cleared when disconnected and ends after ten minutes. Audio is sent to Google while connected; this server does not save it.</p>
+</main><script type="module" src="/static/client.js"></script></body></html>
