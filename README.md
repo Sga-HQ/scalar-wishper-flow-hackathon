@@ -48,6 +48,9 @@ Run `.\.venv\Scripts\python.exe run_agent.py voice --port 4180` and open
   It is a separate session mode, not native-audio failover. Provider errors do
   not silently switch modes or copy private drafts to another session.
 - Explore sample preview works without keys and is explicitly simulated.
+  It must be selected explicitly: a failed backend/status request never activates
+  sample playback. Sample playback is disabled by default, including if the live
+  module fails to initialize.
 
 `docker compose up --build` serves the same connected app on port 3000. The main
 screen starts without `.env` or keys; AI actions explain which key is missing.

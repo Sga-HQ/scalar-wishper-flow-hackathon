@@ -1,0 +1,113 @@
+{
+  "passed": true,
+  "route": "voice",
+  "input": "Fictional Zoya Qureshi, water supply in Pune; not a sample playback",
+  "state": {
+    "type": "intake",
+    "profile_id": "water_supply",
+    "title": "No water or low pressure",
+    "answers": {
+      "name": "Zoya Qureshi",
+      "state": "Maharashtra",
+      "city": "Pune",
+      "locality": "Kothrud",
+      "issue_location": "Cedar Lane near the blue library",
+      "description": "No water has reached my home for four days",
+      "supply_problem": "No water"
+    },
+    "suggested_department": {
+      "key": "water",
+      "labels": {
+        "en": "Water Supply / Sewerage Authority",
+        "hi": "जल आपूर्ति / सीवर प्राधिकरण",
+        "te": "నీటి సరఫరా / మురుగునీటి సంస్థ"
+      },
+      "verified_local_routing": false,
+      "basis": "Functional prototype mapping; local jurisdiction and asset ownership need verification.",
+      "example_source": "https://chennaicorporation.gov.in/gcc/complaints/"
+    },
+    "pin_decision_pending": false,
+    "fields": [
+      {
+        "key": "name",
+        "question": "What name should appear on this prototype draft?",
+        "required": true
+      },
+      {
+        "key": "city",
+        "question": "Which city, town or municipality is this in?",
+        "required": true
+      },
+      {
+        "key": "state",
+        "question": "Which Indian state or union territory is the issue in?",
+        "required": true
+      },
+      {
+        "key": "locality",
+        "question": "Which neighbourhood or locality?",
+        "required": true
+      },
+      {
+        "key": "issue_location",
+        "question": "What is the exact street, address or nearby landmark?",
+        "required": true
+      },
+      {
+        "key": "description",
+        "question": "Please explain what happened or what service you need.",
+        "required": true
+      },
+      {
+        "key": "pin_code",
+        "question": "What is the six-digit PIN code, if you know it?",
+        "required": false
+      },
+      {
+        "key": "phone",
+        "question": "Would you like to add a contact mobile number?",
+        "required": false
+      },
+      {
+        "key": "email",
+        "question": "Would you like to add an email address?",
+        "required": false
+      },
+      {
+        "key": "duration",
+        "question": "When did you first notice this, if you remember?",
+        "required": false
+      },
+      {
+        "key": "previous_reference",
+        "question": "Do you have an earlier complaint or application number?",
+        "required": false
+      },
+      {
+        "key": "supply_problem",
+        "question": "Is there no water, low pressure or irregular supply?",
+        "required": true
+      },
+      {
+        "key": "affected_extent",
+        "question": "Is only your property affected or nearby properties too?",
+        "required": false
+      }
+    ],
+    "missing_required": [],
+    "revision": 9,
+    "review_ready": true,
+    "receipt": null
+  },
+  "reply": [
+    "I have recorded the details for Zoya Qureshi regarding no water supply at Cedar Lane, near the blue library in Kothrud, Pune, Maharashtra. This is a prototype demo, and nothing will be sent to the government. Shall I simulate submission?"
+  ],
+  "audio_chunks": 38,
+  "date": "2026-11-29",
+  "text_route_check": {
+    "passed": false,
+    "observed_error": "unavailable",
+    "note": "Connection accepted, but the unique complaint received a provider-unavailable response. No successful text-mode intake is claimed."
+  },
+  "scope": "Fictional typed input sent to the public native voice WebSocket; returned personalized validated fields and generated audio. Does not verify a physical microphone."
+}
