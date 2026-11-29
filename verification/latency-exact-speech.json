@@ -1,0 +1,71 @@
+{
+  "mode": "real API native voice transport, fictional typed inputs",
+  "base": "http://127.0.0.1:4181",
+  "target_first_audio_seconds": 8,
+  "turns": [
+    {
+      "case": "initial",
+      "first_intake_seconds": 2.07,
+      "first_display_seconds": 2.76,
+      "first_speech_pending_seconds": 2.76,
+      "first_agent_transcript_seconds": 6.41,
+      "first_audio_seconds": 6.43,
+      "first_turn_complete_seconds": 6.45,
+      "speech_source": "exact_text_tts",
+      "total_seconds": 6.45,
+      "audio_chunks": 10,
+      "name_correct": true,
+      "spoken_reply": "I heard: Kavya Rao; not working. Is that correct?",
+      "name_read_back": true,
+      "within_target": true
+    },
+    {
+      "case": "confirm",
+      "first_interrupt_seconds": 0.07,
+      "first_display_seconds": 1.13,
+      "first_speech_pending_seconds": 1.13,
+      "first_agent_transcript_seconds": 4.67,
+      "first_audio_seconds": 4.68,
+      "first_turn_complete_seconds": 4.7,
+      "speech_source": "exact_text_tts",
+      "total_seconds": 4.7,
+      "audio_chunks": 9,
+      "name_correct": true,
+      "spoken_reply": "I heard: Kavya Rao; not working. Is that correct?",
+      "within_target": true
+    },
+    {
+      "case": "correction_one",
+      "first_interrupt_seconds": 0.06,
+      "first_speech_pending_seconds": 31.49,
+      "first_display_seconds": 32.38,
+      "first_agent_transcript_seconds": 35.55,
+      "first_audio_seconds": 35.56,
+      "first_turn_complete_seconds": 35.58,
+      "speech_source": "exact_text_tts",
+      "total_seconds": 35.58,
+      "audio_chunks": 10,
+      "name_correct": false,
+      "spoken_reply": "I heard: Kavya Rao; not working. Is that correct?",
+      "name_read_back": false,
+      "within_target": false
+    },
+    {
+      "case": "correction_two",
+      "first_interrupt_seconds": 0.08,
+      "first_error_seconds": 45.04,
+      "error": "reply_timeout",
+      "total_seconds": 45.04,
+      "audio_chunks": 0,
+      "name_correct": false,
+      "spoken_reply": "",
+      "name_read_back": false,
+      "within_target": false
+    }
+  ],
+  "two_concurrent_sessions_rejected": true,
+  "functional_pass": false,
+  "latency_pass": false,
+  "contention_pass": true,
+  "experiment_status": "REJECTED: immediate exact-speech delivery caused stale-name/interrupt failures. This implementation was removed and is not the shipping path."
+}

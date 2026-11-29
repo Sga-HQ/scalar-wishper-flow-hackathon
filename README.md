@@ -313,3 +313,42 @@ Docker command override empty so the image's startup command is used. Use `/`
 for the health check. Add API keys only in the Render dashboard environment
 settings; the main screen also starts without keys. One active session per
 process and the ten-minute session limit still apply.
+
+
+## Read-back, receipts and measured latency (29 November 2026)
+
+Collection replies use saved accepted facts for read-back before asking another
+missing question. Completed review responses include all accepted values and
+require a fresh confirmation. A confirmed demo produces its real `DEMO-` token,
+the intended functional department and a thank-you message, explicitly stating
+that no government submission occurred.
+
+In voice mode, answer text is queued until approved speech arrives. While waiting,
+the interface says it is preparing a voice reply. This fixes premature text display;
+it does not make model/audio generation instant. A stalled turn now fails visibly
+after 45 seconds rather than waiting indefinitely. A speech mismatch goes directly
+to exact-text fallback, without a redundant native regeneration attempt.
+
+After closing audio finishes, the interface clears the current conversation and
+returns home for the next person. The home screen's demo receipt history stores
+up to 20 reference/department/time records on the device, without names or addresses.
+Receipt history is not a municipal tracking system.
+
+90 Python tests and 8 Node tests passed. The retained implementation passed ten
+real API turns, including eight name corrections, with correction audio starting
+in 4.08–4.80 seconds. A warm hosted baseline showed approximately four seconds
+between answer text arriving and audio arriving. Complete-review and closing
+responses remain slower: the final local real-API completion run recorded 18.64
+and 15.66 seconds to first audio respectively. This is still a latency limitation.
+The two-minute report was not reproduced; it is not dismissed as normal.
+
+Evidence: `verification/latency-after.json`, `verification/latency-hosted-before.json`,
+`verification/completion-real-api.json`, and the opt-in real API test
+`python scripts/live_latency.py --live --extra-corrections 6`. These tests use
+fictional typed input in the native voice transport. Synthesized-audio input and
+interruption also passed separately. No physical microphone/noise quality or
+many-user load capacity is claimed; the service still permits one active session.
+An immediate-speech experiment failed correction/interruption checks and was
+removed; its failure remains in `verification/latency-exact-speech.json`. Browser
+automation was unavailable for the final visual check; text/audio gating, receipt
+history and return-home timing were checked with actual controller code in Node.

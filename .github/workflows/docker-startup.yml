@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Check playback and explicit sample opt-in
-        run: node --test tests/playback.test.mjs tests/sample-mode.test.mjs
+        run: node --test tests/*.test.mjs
       - name: Verify clean checkout and Compose configuration
         run: |
           test ! -f .env

@@ -9,6 +9,45 @@ from pathlib import Path
 import json,subprocess
 
 class PresentationTests(unittest.TestCase):
+    def test_confirmed_receipt_closing_uses_actual_token_and_department(self):
+        from civic_agent.tools import prepare_review,finalize_prototype
+        ctx=Context();complete(ctx)
+        review=prepare_review(ctx);ctx.turn('confirm','receipt-turn')
+        receipt=finalize_prototype(review['review_token'],ctx)
+        ctx.state[PREFERENCES_KEY]={'screen_language':'en','spoken_language':'en'}
+        answers=ctx.state[STATE_KEY]['answers']
+        values=[DisplayValue(field=k,source_value=v,translated_value=v) for k,v in answers.items()]
+        result=update_display('en','Done.',values,ctx,spoken_text='Done.')
+        self.assertIn(receipt['reference'],result['approved_spoken_text'])
+        self.assertIn('Street Lighting',result['approved_spoken_text'])
+        self.assertIn('Nothing was sent to government',result['approved_spoken_text'])
+        self.assertIn('Thank you',result['approved_spoken_text'])
+
+    def test_native_script_readback_and_full_review_payload(self):
+        from civic_agent.tools import update_intake
+        for lang,question,prefix in [('hi','कौन सा शहर?','मैंने यह समझा'),('te','ఏ నగరం?','నేను అర్థం చేసుకున్నది')]:
+            ctx=Context().turn('My name is Kavya Rao.','name-turn')
+            update_intake('streetlight',[{'field':'name','value':'Kavya Rao','evidence':'My name is Kavya Rao.'}],ctx)
+            ctx.state[PREFERENCES_KEY]={'screen_language':lang,'spoken_language':lang}
+            result=update_display(lang,question,[DisplayValue(field='name',source_value='Kavya Rao',translated_value='Kavya Rao')],ctx,spoken_text=question)
+            self.assertIn(prefix,result['approved_spoken_text'])
+        ctx=Context();complete(ctx);ctx.turn('My name is Anu.','correction')
+        result=update_intake('streetlight',[{'field':'name','value':'Anu','evidence':'My name is Anu.'}],ctx)
+        self.assertEqual(result['review']['summary']['answers']['name'],'Anu')
+
+    def test_saved_answer_replaces_a_reply_that_skips_verification(self):
+        from civic_agent.tools import update_intake
+        ctx=Context().turn('My name is Kavya Rao.','name-turn')
+        update_intake('streetlight',[{'field':'name','value':'Kavya Rao','evidence':'My name is Kavya Rao.'}],ctx)
+        ctx.state[PREFERENCES_KEY]={'screen_language':'en','spoken_language':'en'}
+        values=[DisplayValue(field='name',source_value='Kavya Rao',translated_value='Kavya Rao')]
+        result=update_display('en','Which city?',values,ctx,spoken_text='Which city?')
+        self.assertEqual(result['approved_spoken_text'],'I heard: Kavya Rao. Is that correct?')
+        self.assertEqual(ctx.state[DISPLAY_KEY]['assistant_text'],result['approved_spoken_text'])
+        ctx.turn('yes','confirmation-turn')
+        result=update_display('en','Which city?',values,ctx,spoken_text='Which city?')
+        self.assertEqual(result['approved_spoken_text'],'Which city?')
+
     def test_detected_speech_does_not_change_screen(self):
         ctx=Context().turn('मुझे मदद चाहिए')
         result=set_language_preferences('hi','','',ctx)

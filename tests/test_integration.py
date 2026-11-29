@@ -70,7 +70,22 @@ class FakeLiveRunner:
         yield Event(author='civic_agent',turn_complete=True)
         await asyncio.Event().wait()
 
+class StalledLiveRunner:
+    def __init__(self,**kwargs):pass
+    async def run_live(self,**kwargs):
+        import asyncio
+        if False:yield Event(author='civic_agent')
+        await asyncio.Event().wait()
+
 class IntegrationTests(unittest.TestCase):
+    def test_stalled_real_transport_reports_timeout_instead_of_hanging(self):
+        with patch.dict('os.environ',{'GOOGLE_API_KEY':'test-placeholder'}),patch('voice_server.Runner',StalledLiveRunner),patch('voice_server.REPLY_TIMEOUT_SECONDS',0.1):
+            client=TestClient(create_voice_app())
+            with client.websocket_connect('/voice',headers={'origin':'http://testserver'}) as ws:
+                self.assertEqual(ws.receive_json()['type'],'ready')
+                ws.send_json({'type':'text','text':'Please correct my name.'})
+                self.assertEqual(ws.receive_json()['code'],'reply_timeout')
+
     def test_render_host_accepts_http_and_same_origin_voice_and_text(self):
         with patch.dict('os.environ',{'RENDER_EXTERNAL_HOSTNAME':'civic-demo.onrender.com','ALLOWED_HOSTS':'','GOOGLE_API_KEY':'','GROQ_API_KEY':'','XAI_API_KEY':''}):
             client=TestClient(create_voice_app(),base_url='https://civic-demo.onrender.com')
@@ -109,7 +124,7 @@ class IntegrationTests(unittest.TestCase):
         with patch.dict('os.environ', {'GOOGLE_API_KEY':'','GROQ_API_KEY':'','XAI_API_KEY':''}):
             client=TestClient(create_voice_app())
             self.assertIn('language-welcome',client.get('/').text)
-            for path in ['/app.js','/live.js','/locales.js','/styles.css','/static/playback.js','/static/microphone.js']:
+            for path in ['/app.js','/live.js','/locales.js', '/history.js','/styles.css','/static/playback.js','/static/microphone.js']:
                 self.assertEqual(client.get(path).status_code,200,path)
             self.assertFalse(client.get('/status').json()['text_configured'])
             for path in ['/.env','/civic_agent/instructions.txt','/openapi.json']:

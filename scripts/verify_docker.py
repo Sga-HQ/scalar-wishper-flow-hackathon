@@ -18,7 +18,7 @@ def get(path):
 async def main():
     assert not Path('/app/.env').exists(), 'Real .env must not be copied into image'
     assert 'language-welcome' in get('/'), 'Expected app main screen'
-    for path in ['/app.js', '/live.js', '/locales.js', '/styles.css',
+    for path in ['/app.js', '/live.js', '/locales.js', '/history.js', '/styles.css',
                  '/static/microphone.js', '/static/playback.js']:
         assert get(path).strip(), path
     status = json.loads(get('/status'))

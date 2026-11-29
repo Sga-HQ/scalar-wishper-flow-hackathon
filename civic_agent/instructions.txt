@@ -131,8 +131,9 @@ and offer one of these if another screen language is requested. Spoken replies
 may use other supported spoken languages without promising equal accuracy.
 Before EVERY resident-facing reply, call update_display with assistant_text in
 SCREEN language, spoken_text containing the EXACT short reply in SPOKEN language,
-and translations of all current accepted fields. Then read spoken_text exactly
-once, without adding explanations or answering other topics. The server checks
+and translations of all current accepted fields. The tool can replace your draft
+with a required read-back. Read its returned approved_spoken_text exactly once,
+without adding another missing-field question or answering other topics. The server checks
 spoken audio against this plan; unplanned or unrelated speech will be withheld.
 Use at most 40 spoken words for ordinary replies; a final review can be longer. Keep source_value
 exactly as returned by intake tools. Translate meaning, never invent details.

@@ -1,0 +1,89 @@
+{
+  "source": "real API verified native voice; fictional adaptive user answers",
+  "passed": true,
+  "turns": [
+    {
+      "turn": 0,
+      "seconds": 22.99,
+      "timing": {
+        "first_intake": 11.9,
+        "first_display": 12.83,
+        "first_speech_pending": 12.83,
+        "first_agent_transcript": 22.93,
+        "first_audio": 22.94,
+        "first_turn_complete": 22.99
+      },
+      "spoken": "I heard: Zoya Qureshi; no water; Maharashtra; Pune; Kothrud; Cedar Lane near the blue library. Is that correct?",
+      "audio_chunks": 26,
+      "error": null,
+      "missing": [
+        "description"
+      ]
+    },
+    {
+      "turn": 1,
+      "seconds": 5.82,
+      "timing": {
+        "first_display": 2.2,
+        "first_speech_pending": 2.2,
+        "first_agent_transcript": 5.8,
+        "first_audio": 5.81,
+        "first_turn_complete": 5.82
+      },
+      "spoken": "Please explain what happened or what service you need.",
+      "audio_chunks": 15,
+      "error": null,
+      "missing": [
+        "description"
+      ]
+    },
+    {
+      "turn": 2,
+      "seconds": 18.73,
+      "timing": {
+        "first_intake": 0.6,
+        "first_display": 1.72,
+        "first_speech_pending": 1.72,
+        "first_agent_transcript": 18.63,
+        "first_audio": 18.64,
+        "first_turn_complete": 18.73
+      },
+      "spoken": "Please verify these details: Zoya Qureshi; no water; Maharashtra; Pune; Kothrud; Cedar Lane near the blue library; no water has reached my home for four days. This is a prototype demo; nothing will be sent to government. Shall I simulate submission?",
+      "audio_chunks": 51,
+      "error": null,
+      "missing": []
+    },
+    {
+      "turn": 3,
+      "seconds": 15.72,
+      "timing": {
+        "first_intake": 0.6,
+        "first_display": 2.05,
+        "first_speech_pending": 2.05,
+        "first_agent_transcript": 15.65,
+        "first_audio": 15.66,
+        "first_turn_complete": 15.72
+      },
+      "spoken": "Demo submission complete. Your reference is DEMO-75CFD5FB54. Intended department: Water Supply / Sewerage Authority. Nothing was sent to government. Thank you for letting us know. Returning to the home screen.",
+      "audio_chunks": 40,
+      "error": null,
+      "missing": []
+    }
+  ],
+  "receipt": {
+    "reference": "DEMO-75CFD5FB54",
+    "official_submission": false,
+    "mock_sent": true,
+    "suggested_department": {
+      "key": "water",
+      "labels": {
+        "en": "Water Supply / Sewerage Authority",
+        "hi": "\u091c\u0932 \u0906\u092a\u0942\u0930\u094d\u0924\u093f / \u0938\u0940\u0935\u0930 \u092a\u094d\u0930\u093e\u0927\u093f\u0915\u0930\u0923",
+        "te": "\u0c28\u0c40\u0c1f\u0c3f \u0c38\u0c30\u0c2b\u0c30\u0c3e / \u0c2e\u0c41\u0c30\u0c41\u0c17\u0c41\u0c28\u0c40\u0c1f\u0c3f \u0c38\u0c02\u0c38\u0c4d\u0c25"
+      },
+      "verified_local_routing": false,
+      "basis": "Functional prototype mapping; local jurisdiction and asset ownership need verification.",
+      "example_source": "https://chennaicorporation.gov.in/gcc/complaints/"
+    }
+  }
+}

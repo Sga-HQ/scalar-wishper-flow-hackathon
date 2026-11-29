@@ -93,6 +93,48 @@ def update_display(screen_language: str, assistant_text: str, values: list[Displ
     if set(translations) != set(answers):
         return {'error':'incomplete_display_values','missing_fields':sorted(set(answers)-set(translations)),
                 'instruction':'Include every current accepted field with its exact source value.'}
+    from .tools import pending_readback
+    pending=pending_readback(tool_context)
+    templates={
+        'en':'I heard: {}. Is that correct?',
+        'hi':'मैंने यह समझा: {}। क्या यह सही है?',
+        'te':'నేను అర్థం చేసుకున్నది: {}. ఇది సరైనదేనా?'}
+    def read_values(keys,lang):
+        return '; '.join(translations[k]['text'] if lang==screen_language else answers[k] for k in keys)
+    # Full review has its own fresh-confirmation gate. During collection, the
+    # model may not skip straight past the accepted answers to another question.
+    if pending and not record.get('review'):
+        def readback(lang):
+            return templates.get(lang,templates['en']).format(read_values(pending['answers'],lang))
+        # A pending postal suggestion also needs its own confirmation question.
+        location=tool_context.state.get('civic_location',{})
+        if not location.get('candidates') or location.get('confirmed'):
+            assistant_text=readback(screen_language)
+            spoken_text=readback(prefs.get('spoken_language','en'))
+        pending['published']=True
+        tool_context.state['civic_readback']=pending
+    if record.get('review') and not receipt:
+        review_text={
+            'en':'Please verify these details: {}. This is a prototype demo; nothing will be sent to government. Shall I simulate submission?',
+            'hi':'कृपया ये विवरण जाँचें: {}। यह प्रोटोटाइप डेमो है; सरकार को कुछ नहीं भेजा जाएगा। क्या मैं डेमो जमा करूँ?',
+            'te':'దయచేసి వివరాలు తనిఖీ చేయండి: {}. ఇది నమూనా మాత్రమే; ప్రభుత్వానికి ఏమీ పంపము. నమూనా సమర్పించాలా?'}
+        assistant_text=review_text[screen_language].format(read_values(answers,screen_language))
+        spoken_lang=prefs.get('spoken_language','en')
+        if spoken_lang=='auto':spoken_lang=screen_language
+        if spoken_lang in review_text:spoken_text=review_text[spoken_lang].format(read_values(answers,spoken_lang))
+    if receipt:
+        from .routing import suggested_department
+        department=(receipt.get('suggested_department') or suggested_department(record['profile_id']))['labels']
+        closing={
+            'en':'Demo submission complete. Your reference is {ref}. Intended department: {dept}. Nothing was sent to government. Thank you for letting us know. Returning to the home screen.',
+            'hi':'डेमो जमा हो गया। आपकी संदर्भ संख्या {ref} है। संबंधित विभाग: {dept}। सरकार को कुछ नहीं भेजा गया है। हमें बताने के लिए धन्यवाद। अब होम स्क्रीन खुलेगी।',
+            'te':'నమూనా సమర్పణ పూర్తయింది. మీ సూచన సంఖ్య {ref}. సంబంధిత విభాగం: {dept}. ప్రభుత్వానికి ఏమీ పంపలేదు. తెలియజేసినందుకు ధన్యవాదాలు. హోమ్ తెర తెరుచుకుంటుంది.'}
+        def closing_text(lang):
+            return closing[lang].format(ref=receipt['reference'],dept=department.get(lang,department['en']))
+        assistant_text=closing_text(screen_language)
+        spoken_lang=prefs.get('spoken_language','en')
+        if spoken_lang=='auto':spoken_lang=screen_language
+        if spoken_lang in closing:spoken_text=closing_text(spoken_lang)
     tool_context.state[DISPLAY_KEY]={'language':screen_language,'assistant_text':assistant_text,'spoken_text':spoken_text,
         'values':translations,'revision':record.get('revision',0)}
-    return {'display_updated':True,'instruction':'Deliver one spoken reply, once, only after tools finish. If you already spoke this reply, do not repeat it. Tool completion is not a new user turn.'}
+    return {'display_updated':True,'approved_spoken_text':spoken_text,'instruction':'Read approved_spoken_text exactly once, only after tools finish. It is the authoritative reply, including required read-back. Do not append another question. Tool completion is not a new user turn.'}

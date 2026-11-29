@@ -1,0 +1,72 @@
+{
+  "mode": "real API native voice transport, fictional typed inputs",
+  "base": "http://127.0.0.1:4181",
+  "target_first_audio_seconds": 8,
+  "turns": [
+    {
+      "case": "initial",
+      "first_intake_seconds": 2.3,
+      "first_display_seconds": 2.67,
+      "first_speech_pending_seconds": 2.67,
+      "first_agent_transcript_seconds": 6.68,
+      "first_audio_seconds": 6.7,
+      "first_turn_complete_seconds": 6.71,
+      "speech_source": "verified_native",
+      "total_seconds": 6.71,
+      "audio_chunks": 8,
+      "name_correct": true,
+      "spoken_reply": "I heard: Kavya Rao. Is that correct?",
+      "name_read_back": true,
+      "within_target": true
+    },
+    {
+      "case": "confirm",
+      "first_display_seconds": 0.76,
+      "first_speech_pending_seconds": 0.76,
+      "first_agent_transcript_seconds": 4.4,
+      "first_audio_seconds": 4.41,
+      "first_turn_complete_seconds": 4.41,
+      "speech_source": "verified_native",
+      "total_seconds": 4.41,
+      "audio_chunks": 17,
+      "name_correct": true,
+      "spoken_reply": "Which city, town, or municipality is this in?",
+      "within_target": true
+    },
+    {
+      "case": "correction_one",
+      "first_intake_seconds": 0.55,
+      "first_display_seconds": 0.89,
+      "first_speech_pending_seconds": 0.89,
+      "first_agent_transcript_seconds": 3.93,
+      "first_audio_seconds": 3.94,
+      "first_turn_complete_seconds": 3.94,
+      "speech_source": "verified_native",
+      "total_seconds": 3.94,
+      "audio_chunks": 14,
+      "name_correct": true,
+      "spoken_reply": "I heard: Aisha Khan. Is that correct?",
+      "name_read_back": true,
+      "within_target": true
+    },
+    {
+      "case": "correction_two",
+      "first_intake_seconds": 0.53,
+      "first_display_seconds": 0.92,
+      "first_speech_pending_seconds": 0.92,
+      "first_agent_transcript_seconds": 4.31,
+      "first_audio_seconds": 4.32,
+      "first_turn_complete_seconds": 4.33,
+      "speech_source": "verified_native",
+      "total_seconds": 4.33,
+      "audio_chunks": 13,
+      "name_correct": true,
+      "spoken_reply": "I heard: Zoya Qureshi. Is that correct?",
+      "name_read_back": true,
+      "within_target": true
+    }
+  ],
+  "two_concurrent_sessions_rejected": true,
+  "functional_pass": true,
+  "latency_pass": true
+}

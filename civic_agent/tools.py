@@ -182,6 +182,11 @@ def update_intake(profile_id: str, answers: list[Answer], tool_context: ToolCont
         outcomes.append({k: v for k, v in result.items() if k not in {"intake", "value", "verification"}})
     status = get_intake_status(tool_context)
     result = {"results": outcomes, "intake": status}
+    changed = {item['field']:status['answers'][item['field']] for item in outcomes
+               if item.get('accepted') and not item.get('unchanged') and item['field'] in status['answers']}
+    if changed:
+        tool_context.state['civic_readback']={'answers':changed,'profile_id':profile_id,
+            'user_turn':_user_turn(tool_context)[1],'published':False}
     last=tool_context.state.get('civic_location',{})
     city=status.get('answers',{}).get('city','')
     pin=status.get('answers',{}).get('pin_code','')
@@ -192,7 +197,7 @@ def update_intake(profile_id: str, answers: list[Answer], tool_context: ToolCont
             'instruction':'Call lookup_location NOW, before any spoken read-back or question. Combine accepted details and the suggested state into ONE confirmation question.'}
     if status["status"] == "ready_for_review":
         review = prepare_review(tool_context)
-        result["review"] = {k: v for k, v in review.items() if k != "summary"}
+        result["review"] = review
     elif any(item.get("accepted") and not item.get('unchanged') for item in outcomes):
         accepted = {item["field"]: status["answers"].get(item["field"])
                     for item in outcomes if item.get("accepted") and not item.get('unchanged')}
@@ -201,6 +206,20 @@ def update_intake(profile_id: str, answers: list[Answer], tool_context: ToolCont
         result["intake"] = {**status, "next_missing_question": status["next_question"],
                             "next_question": "Did I understand those details correctly?"}
     return result
+
+
+def pending_readback(ctx):
+    """Keep accepted facts pending until an actual later user confirms them."""
+    pending=deepcopy(ctx.state.get('civic_readback',{}))
+    record=_state(ctx)
+    if not pending or pending.get('profile_id')!=record['profile_id'] or record.get('receipt'):
+        return {}
+    text,turn=_user_turn(ctx)
+    if pending.get('published') and turn and turn!=pending.get('user_turn') and normalise(text).lower().strip(' .!।') in AFFIRMATIONS:
+        ctx.state['civic_readback']={}
+        return {}
+    pending['answers']={k:v for k,v in pending.get('answers',{}).items() if record['answers'].get(k)==v}
+    return pending if pending['answers'] else {}
 
 
 def clear_answer(field: str, tool_context: ToolContext) -> dict:
@@ -235,6 +254,7 @@ def get_intake_status(tool_context: ToolContext) -> dict:
             "pin_decision_pending":pin_pending, "suggested_department":suggested_department(profile.id),
             "last_location_lookup":{k:v for k,v in tool_context.state.get('civic_location',{}).items() if k in {'query','kind','confirmed'}},
             "revision": record["revision"], "official_submission": False,
+            "verification_pending":pending_readback(tool_context),
             "notice": "Prototype intake only; no photos/documents collected. Local official requirements not verified."}
 
 

@@ -104,3 +104,11 @@ Object.assign(ui.te,{department:'సూచించిన విభాగం',ro
 ui.en.speechMismatch='The spoken reply failed its accuracy check, so it was not played. Your visible draft is still here. Restart to try again or choose typing.';
 ui.hi.speechMismatch='बोला गया जवाब जाँच में सही नहीं मिला, इसलिए नहीं सुनाया गया। ड्राफ़्ट यहीं है। फिर शुरू करें या लिखकर बातचीत चुनें।';
 ui.te.speechMismatch='మాటల సమాధానం తనిఖీ సరిపోలలేదు, అందుకే వినిపించలేదు. ముసాయిదా ఇక్కడే ఉంది. మళ్లీ ప్రారంభించండి లేదా టైప్ చేయండి.';
+
+ui.en.replyTimeout='The reply took too long. Your on-screen draft is still visible. Restarting starts a new session.';
+ui.hi.replyTimeout='जवाब आने में बहुत समय लगा। ड्राफ़्ट स्क्रीन पर है। फिर शुरू करने पर नया सत्र बनेगा।';
+ui.te.replyTimeout='సమాధానం చాలా ఆలస్యమైంది. ముసాయిదా తెరపై ఉంది. మళ్లీ ప్రారంభిస్తే కొత్త సెషన్ వస్తుంది.';
+
+Object.assign(ui.en,{preparingSpeech:'Preparing voice reply…',history:'Demo receipt history',historyEmpty:'No demo receipts yet.',historyNote:'Prototype receipts saved on this device. No government submissions. Names and addresses are not stored here.'});
+Object.assign(ui.hi,{preparingSpeech:'बोलकर जवाब तैयार हो रहा है…',history:'डेमो रसीदों का इतिहास',historyEmpty:'अभी कोई डेमो रसीद नहीं है।',historyNote:'इस डिवाइस पर सहेजी गई डेमो रसीदें। सरकारी शिकायतें नहीं हैं। नाम और पते यहाँ सहेजे नहीं जाते।'});
+Object.assign(ui.te,{preparingSpeech:'మాటల సమాధానం సిద్ధమవుతోంది…',history:'నమూనా రసీదుల చరిత్ర',historyEmpty:'ఇంకా నమూనా రసీదులు లేవు.',historyNote:'ఈ పరికరంలో నమూనా రసీదులు మాత్రమే. ప్రభుత్వ సమర్పణలు కావు. పేర్లు, చిరునామాలు ఇక్కడ నిల్వ చేయము.'});

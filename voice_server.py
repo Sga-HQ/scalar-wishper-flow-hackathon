@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import re
 import secrets
+import time
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse
@@ -31,6 +32,7 @@ from google.adk.events import Event, EventActions
 ROOT = Path(__file__).parent
 STATIC = ROOT / "voice_client"
 UI = ROOT / "ui_preview" / "dist"
+REPLY_TIMEOUT_SECONDS = 45
 LANGUAGES = {"auto": "the language the resident speaks; ask briefly if unclear",
              "en": "English", "hi": "Hindi", "te": "Telugu"}
 
@@ -129,6 +131,10 @@ def create_voice_app() -> FastAPI:
     async def locales_script():
         return FileResponse(UI / "locales.js")
 
+    @app.get('/history.js')
+    async def history_script():
+        return FileResponse(UI / 'history.js')
+
     @app.get("/status")
     async def status():
         return {"configured": bool(os.getenv("GOOGLE_API_KEY", "").strip()),
@@ -166,6 +172,7 @@ def create_voice_app() -> FastAPI:
         output_gate = TurnOutputGate()
         speech_buffer = VerifiedSpeechBuffer()
         speech_retry = 0
+        reply_started = None
         tasks = []
         created = False
         try:
@@ -182,7 +189,7 @@ def create_voice_app() -> FastAPI:
             text_turns = asyncio.Queue(maxsize=4)
 
             async def receive():
-                nonlocal speech_retry
+                nonlocal speech_retry, reply_started
                 while True:
                     message = await socket.receive()
                     if message["type"] == "websocket.disconnect":
@@ -206,6 +213,7 @@ def create_voice_app() -> FastAPI:
                             await socket.send_json({'type':'interrupt'})
                             continue
                         if isinstance(payload, dict) and payload.get('type') == 'preferences':
+                            reply_started=time.monotonic()
                             screen_choice=payload.get('screen_language')
                             spoken_choice=payload.get('spoken_language')
                             if (screen_choice is not None and screen_choice not in SCREEN_LANGUAGES) or (spoken_choice is not None and spoken_choice not in SPOKEN_LANGUAGES):
@@ -232,6 +240,7 @@ def create_voice_app() -> FastAPI:
                         if not isinstance(payload, dict) or payload.get("type") != "text" or not isinstance(text, str) or not text.strip() or len(text) > 1200:
                             await socket.close(code=1008)
                             return
+                        reply_started=time.monotonic()
                         output_gate.new_user_turn()
                         speech_buffer.reset()
                         speech_retry=0
@@ -263,7 +272,7 @@ def create_voice_app() -> FastAPI:
                                             'query':value.get('query'),'municipal_boundaries_verified':False})
 
             async def send_live():
-                nonlocal speech_retry
+                nonlocal speech_retry, reply_started
                 await socket.send_json({"type": "ready", "mode": "voice", "preferences":preferences})
                 seen_events=set()
                 scope_redirected=False
@@ -274,6 +283,7 @@ def create_voice_app() -> FastAPI:
                     if len(seen_events)>6000:seen_events={event.id}
                     transcript=event.input_transcription
                     if transcript and transcript.text:
+                        reply_started=time.monotonic()
                         new_utterance=not output_gate.user_open
                         output_gate.transcription(bool(transcript.finished))
                         if new_utterance:
@@ -296,6 +306,7 @@ def create_voice_app() -> FastAPI:
                         elif kind=='turn_complete' and speech_buffer.audio and not output_gate.closed:
                             approved=speech_buffer.release()
                             if approved:
+                                reply_started=None
                                 for item in approved:
                                     if output_gate.allow(item):await socket.send_json(item)
                                 speech_buffer.reset()
@@ -304,13 +315,6 @@ def create_voice_app() -> FastAPI:
                                 speech_buffer.reset()
                                 await socket.send_json({'type':'speech_pending'})
                                 cue='[TRANSPORT CONTROL] The reply is missing its required presentation. Call update_display now with all CURRENT accepted fields, assistant_text in the screen language and spoken_text in the spoken language. Briefly explain the current next step or existing review/receipt. Do not record new facts, finalize, or treat this as resident evidence. Then read spoken_text exactly once.'
-                                queue.send_content(types.Content(role='user',parts=[types.Part(text=cue)]))
-                            elif speech_buffer.plan and speech_retry<1:
-                                speech_retry+=1
-                                plan=speech_buffer.plan
-                                speech_buffer.reset(plan)
-                                await socket.send_json({'type':'speech_pending'})
-                                cue='[TRANSPORT CONTROL] Read ONLY the following approved reply exactly once, in its original language. Do not call tools, add explanations or change civic details. This is not resident evidence. Approved reply: '+plan
                                 queue.send_content(types.Content(role='user',parts=[types.Part(text=cue)]))
                             else:
                                 plan=speech_buffer.plan
@@ -322,6 +326,7 @@ def create_voice_app() -> FastAPI:
                                         print('Exact speech fallback failed:',type(exc).__name__,flush=True)
                                         exact_audio=[]
                                     if exact_audio and output_gate.epoch==epoch:
+                                        reply_started=None
                                         items=[{'type':'agent_transcript','text':plan,'finished':True},*exact_audio,
                                                {'type':'turn_complete','speech_checked':True,'speech_source':'exact_text_tts'}]
                                         for item in items:
@@ -333,6 +338,7 @@ def create_voice_app() -> FastAPI:
                                 return
 
             async def send_text():
+                nonlocal reply_started
                 await socket.send_json({"type": "ready", "mode": "text", "preferences":preferences})
                 while True:
                     text = await text_turns.get()
@@ -351,10 +357,19 @@ def create_voice_app() -> FastAPI:
                                 reply=REDIRECT.get(lang,REDIRECT['en'])
                             if reply:
                                 await socket.send_json({"type": "agent_transcript", "text": reply, "finished": True})
+                    reply_started=None
                     await socket.send_json({"type": "turn_complete"})
 
+            async def reply_watchdog():
+                while True:
+                    await asyncio.sleep(0.1)
+                    if reply_started is not None and time.monotonic()-reply_started>REPLY_TIMEOUT_SECONDS:
+                        await socket.send_json({'type':'error','code':'reply_timeout','text':'The reply took too long. Only the visible draft remains; restarting creates a new session.'})
+                        await socket.close(code=1011)
+                        return
+
             async with asyncio.timeout(600):
-                tasks = [asyncio.create_task(receive()), asyncio.create_task(send_live() if native_voice else send_text())]
+                tasks = [asyncio.create_task(reply_watchdog()), asyncio.create_task(receive()), asyncio.create_task(send_live() if native_voice else send_text())]
                 done, _ = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
                 for task in done:
                     task.result()
