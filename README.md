@@ -22,7 +22,7 @@ passed on 28 November 2026: clean checkout, Docker image build, Compose startup,
 main screen/assets and missing-key responses. Docker is not installed on the
 development laptop; this result was verified on a GitHub-hosted Linux runner.
 Public hosting is optional under the supplied hackathon rules; this check does
-not deploy a live website. The app currently allows localhost only.
+not deploy a live website. The app accepts localhost and its configured deployment hostname.
 
 ## Connected website
 
@@ -55,7 +55,7 @@ Compose 2.24+ loads `.env` only when present. Never commit real keys. The actual
 image build and keyless startup passed the GitHub Docker check linked above.
 
 Microphone permission is requested only after selecting a live voice language.
-Use localhost or HTTPS. The current server accepts localhost only, allows one
+Use localhost or HTTPS. The current server accepts localhost and configured deployment hostnames, allows one
 session at a time and ends it after ten minutes. Restart/disconnect deletes the
 server session. On failure, the browser retains its visible snapshot for reading;
 refreshing clears it. There is no municipal submission or persistent storage.
@@ -293,3 +293,20 @@ transport, not a physical microphone. Run `python live_civic_fixes.py --live`
 against port 4180 to repeat them (uses configured API quota). Earlier live runs
 also exposed intermittent tool omissions; successful individual cases do not
 establish production reliability. Docker execution remains unverified locally.
+
+
+## Render deployment
+
+Deploy this repository as a Docker Web Service. Render automatically supplies
+`RENDER_EXTERNAL_HOSTNAME`, which the app adds to its exact hostname allowlist.
+No manual hostname setting is needed for the default Render URL. For a custom
+domain, set `ALLOWED_HOSTS` to comma-separated exact domain names, without a
+scheme, port, path or wildcard. Cross-origin WebSocket requests stay blocked.
+Do not set Render's automatic hostname variable to the blank local example value.
+
+The container listens on `0.0.0.0` and the runtime `PORT` environment variable.
+Docker Compose still sets port 3000; Render can supply its own port. Leave the
+Docker command override empty so the image's startup command is used. Use `/`
+for the health check. Add API keys only in the Render dashboard environment
+settings; the main screen also starts without keys. One active session per
+process and the ten-minute session limit still apply.

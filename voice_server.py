@@ -83,6 +83,16 @@ def create_voice_app() -> FastAPI:
     from civic_agent.agent import root_agent
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
     allowed_hosts = ["localhost", "127.0.0.1", "testserver"]
+    # Render supplies this at runtime; never trust a hostname from a request.
+    configured_hosts = os.getenv('ALLOWED_HOSTS', '').split(',') + [os.getenv('RENDER_EXTERNAL_HOSTNAME', '')]
+    for value in configured_hosts:
+        hostname = value.strip().lower()
+        if not hostname:
+            continue
+        if len(hostname) > 253 or not all(re.fullmatch(r'[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?', label) for label in hostname.split('.')):
+            raise ValueError('Configure exact hostnames only, without schemes, paths, ports or wildcards')
+        if hostname not in allowed_hosts:
+            allowed_hosts.append(hostname)
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=allowed_hosts)
     sessions = InMemorySessionService()
     active = set()

@@ -71,6 +71,25 @@ class FakeLiveRunner:
         await asyncio.Event().wait()
 
 class IntegrationTests(unittest.TestCase):
+    def test_render_host_accepts_http_and_same_origin_voice_and_text(self):
+        with patch.dict('os.environ',{'RENDER_EXTERNAL_HOSTNAME':'civic-demo.onrender.com','ALLOWED_HOSTS':'','GOOGLE_API_KEY':'','GROQ_API_KEY':'','XAI_API_KEY':''}):
+            client=TestClient(create_voice_app(),base_url='https://civic-demo.onrender.com')
+            self.assertEqual(client.get('/').status_code,200)
+            for route in ('voice','chat'):
+                with client.websocket_connect('wss://civic-demo.onrender.com/'+route,headers={'origin':'https://civic-demo.onrender.com'}) as ws:
+                    self.assertEqual(ws.receive_json()['code'],'key_not_set')
+            self.assertEqual(client.get('/',headers={'host':'other.onrender.com'}).status_code,400)
+            with self.assertRaises(Exception):
+                with client.websocket_connect('wss://civic-demo.onrender.com/voice',headers={'origin':'https://attacker.example'}) as ws:ws.receive_json()
+
+    def test_explicit_custom_host_and_invalid_host_configuration(self):
+        with patch.dict('os.environ',{'ALLOWED_HOSTS':'civic.example.org','RENDER_EXTERNAL_HOSTNAME':''}):
+            client=TestClient(create_voice_app(),base_url='https://civic.example.org')
+            self.assertEqual(client.get('/').status_code,200)
+        for invalid in ('*','https://civic.example.org','civic.example.org/path','civic.example.org:443'):
+            with patch.dict('os.environ',{'ALLOWED_HOSTS':invalid}):
+                with self.assertRaises(ValueError):create_voice_app()
+
     def test_mismatched_native_speech_uses_exact_text_fallback(self):
         from unittest.mock import AsyncMock
         fallback=AsyncMock(return_value=[{'type':'audio','data':'approved','sample_rate':24000}])

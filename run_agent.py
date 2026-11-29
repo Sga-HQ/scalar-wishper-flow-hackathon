@@ -1,13 +1,14 @@
 """Start the standard ADK development interface, or inspect templates without a key."""
 import argparse
 import json
+import os
 from pathlib import Path
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("command", choices=["web", "voice", "chat", "catalog", "check"])
-    parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--port", type=int, default=int(os.getenv('PORT', '8000')))
     parser.add_argument("--host", default="127.0.0.1")
     args = parser.parse_args()
     if args.command == "catalog":

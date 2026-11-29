@@ -10,4 +10,4 @@ RUN useradd --create-home civic
 USER civic
 ENV HOST=0.0.0.0 PORT=3000
 EXPOSE 3000
-CMD ["python", "run_agent.py", "voice", "--host", "0.0.0.0", "--port", "3000"]
+CMD ["python", "run_agent.py", "voice", "--host", "0.0.0.0"]
