@@ -1,36 +1,31 @@
 {
-  "date": "2026-11-28",
+  "date": "2026-11-29",
+  "tested_code_commit": "d7ca040",
   "offline_tests": {
-    "passed": 84,
+    "passed": 90,
     "failed": 0
   },
-  "node_audio_tests": {
-    "passed": 2,
+  "node_tests": {
+    "passed": 8,
     "failed": 0
   },
-  "live_checks": {
-    "hindi_scope_language_city_pin_demo": true,
-    "synthesized_audio_interruption_correction": true,
-    "invalid_answers_rejected": true,
-    "english_review_correction_demo_after_clarification": true
+  "docker_ci": {
+    "passed": true,
+    "url": "https://github.com/Sga-HQ/scalar-wishper-flow-hackathon/actions/runs/46252010459"
   },
-  "browser": {
-    "main_screen_loaded": true,
-    "observed_console_errors": 0
+  "real_api": {
+    "repeated_corrections": "10 turns passed; 8 corrections read back; local correction first-audio 4.08-4.80 seconds",
+    "hosted_baseline": "real hosted correction first-audio 4.97-5.29 seconds; visible text arrived about 4 seconds earlier",
+    "complete_submission": "passed with full saved-value review, real demo token, intended department, no-government notice and spoken thank-you",
+    "audio_input_interruption": "passed with synthesized audio, not physical microphone"
   },
-  "observations": [
-    "An initial English run captured only six required fields and correctly refused submission. A subsequent clarified run captured all seven, applied the correction and produced a demo receipt. Live field capture is not perfectly consistent."
+  "known_limitations": [
+    "Long review first-audio 18.64 seconds and closing 15.66 seconds in the final local real-API run; latency is not solved",
+    "Hosted frontend still served the older code when checked after this push; redeploy is required",
+    "Final visual browser automation was unavailable; UI timing/history/home-reset logic was checked by executing controller code in Node",
+    "Text provider availability failure observed earlier remains unresolved",
+    "One active session; no many-user load capacity is claimed",
+    "Physical microphone and noise/accent quality remain unverified"
   ],
-  "not_verified": [
-    "Physical microphone, real accents and background noise",
-    "Docker execution: Docker is unavailable locally",
-    "Every service template through the live model",
-    "Production load and long-run availability"
-  ],
-  "evidence": [
-    "civic-fixes.json",
-    "integration.json",
-    "voice/audio_input_and_interruption.json",
-    "voice/invalid_answers.json"
-  ]
+  "rejected_experiment": "Immediate exact-speech delivery failed name correction under interruption and was removed. Failure is preserved in latency-exact-speech.json."
 }
